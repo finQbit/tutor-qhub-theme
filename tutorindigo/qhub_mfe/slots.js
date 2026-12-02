@@ -10,3 +10,16 @@ Object.values(config.pluginSlots || {}).forEach((slot) => {
     }
   });
 });
+
+// qhub_theme: Studio (the authoring MFE) renders its pages' footer in a slot of its own, where Indigo adds only its theme
+// widgets: Open edX's footer there gives way to Quantum Hub's too.
+const studioFooterSlot = config.pluginSlots?.['org.openedx.frontend.layout.studio_footer.v1'];
+if (studioFooterSlot) {
+  studioFooterSlot.plugins.unshift(
+    { op: PLUGIN_OPERATIONS.Hide, widgetId: 'default_contents' },
+    {
+      op: PLUGIN_OPERATIONS.Insert,
+      widget: { id: 'qhub_studio_footer', type: DIRECT_PLUGIN, priority: 1, RenderWidget: QuantumHubFooter },
+    },
+  );
+}
