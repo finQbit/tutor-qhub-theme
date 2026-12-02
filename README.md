@@ -87,7 +87,8 @@ the logo and footer components; `tutorindigo/qhub.py` registers their configurat
 Fonts, logos and funding artwork use the versioned public Quantum Hub CDN URLs.
 This release retains the LMS/CMS styling scope of the original theme work: the
 custom SCSS targets legacy LMS and course content; Studio receives logo/favicon
-changes and upstream Indigo styles.
+changes and upstream Indigo styles. Studio's MFE pages carry the Quantum Hub
+footer, and their dark mode the light logo and readable titles.
 
 The code is AGPL-3.0; preserve the upstream notices in [LICENSE.txt](LICENSE.txt).
 Each footer links to the GitHub release corresponding to the installed package
@@ -95,6 +96,6 @@ version. Publish that release and its complete source archive before deploying.
 The source offer covers this package; operators must separately assess any other
 modified AGPL components in their application.
 
-To publish after review, tag the reviewed commit as `v22.2.0.post1` and push the
+To publish after review, tag the reviewed commit as `v22.2.0.post2` and push the
 tag. The release workflow builds, checks, and attaches the wheel, source archive
 and SHA256SUMS. It does not publish to PyPI or deploy the platform.
