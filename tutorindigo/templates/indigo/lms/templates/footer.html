@@ -1,14 +1,15 @@
 ## mako
-## Quantum Hub's footer of the legacy LMS pages: the EU funding logos and the copyright (theme/README.md). It
+## Quantum Hub's footer of the legacy LMS pages, as QuantumHubFooter.jsx of the MFEs: the lockup on the left and the EU
+## funding logos in the middle of one row, then the copyright (theme/README.md). It
 ## replaces Indigo's footer, which carries Indigo's links and logos; its stylesheets hide .copyright, hence .qh-legal.
 ## No language selector: Open edX takes the language from the browser and from the learner's account settings.
 ## No "Powered by Open edX": Open edX's trademark guidelines ask for it ("should"), they do not require it.
 <%page expression_filter="h"/>
 <%!
+  import datetime
   from django.utils.translation import get_language
-  from lms.djangoapps.branding.api import get_footer
+  from lms.djangoapps.branding import api as branding_api
 %>
-<% footer = get_footer(is_secure=is_secure) %>
 <% icp_license_info = getattr(settings, 'ICP_LICENSE_INFO', {})%>
 ## The EU funding logos in Polish for Polish, in English for every other language (as QuantumHubFooter.jsx).
 <%
@@ -29,14 +30,21 @@
       dir=${bidi}
     % endif
   >
-    <div class="qh-funding">
-      <div class="qh-funding-plate">
-        <img src="${funding_src}" width="${funding_width}" height="${funding_height}" alt="${funding_alt}" loading="lazy">
+    <div class="qh-footer-row">
+      <a class="qh-footer-brand" href="${branding_api.get_home_url()}">
+        <img class="qh-footer-lockup" src="${branding_api.get_logo_url(is_secure)}" alt="${static.get_platform_name()}" width="180" height="26">
+        <img class="qh-footer-lockup qh-footer-lockup--dark" src="${static.url('images/logo-white.png')}" alt="${static.get_platform_name()}" width="180" height="26">
+      </a>
+      <div class="qh-funding">
+        <div class="qh-funding-plate">
+          <img src="${funding_src}" width="${funding_width}" height="${funding_height}" alt="${funding_alt}" loading="lazy">
+        </div>
       </div>
     </div>
     <div class="colophon">
-      ## Site operators: Please do not remove this paragraph! This attributes back to edX and makes your acknowledgement of edX's trademarks clear.
-      <p class="qh-legal">${footer['copyright']}
+      ## The legal line of QuantumHubFooter.jsx: the year, finQbit and the source code. Open edX's own line, in its place,
+      ## acknowledges edX's trademarks; the footer shows none of them.
+      <p class="qh-legal">© ${datetime.date.today().year} finQbit
         % if icp_license_info.get('icp_license'):
           ${u" | {text}".format(text=icp_license_info.get('text'))}
           <a href="${icp_license_info.get('icp_license_link', '#')}">

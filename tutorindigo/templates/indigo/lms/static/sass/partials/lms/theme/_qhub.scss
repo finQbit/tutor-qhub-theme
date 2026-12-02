@@ -378,6 +378,14 @@ body {
   width: auto !important;
 }
 
+// Indigo's header is 64px tall, laid out for a 48px logo 6px below the top: the 26px lockup moves 13px further down, to
+// the middle of the header, where the navigation's line is.
+@media (min-width: 992px) {
+  header.global-header .header-logo a .logo {
+    margin-top: 13px;
+  }
+}
+
 code, kbd, pre, samp {
   font-family: $qh-mono;
 }
@@ -492,7 +500,54 @@ body.indigo-dark-theme {
 }
 
 // The EU funding logos sit on a white plate in both modes (The Fixed Plate Rule). The strip is 13 times as wide as it
-// is tall: on DESIGN.md's 560px plate, made for the earlier file, its lettering would be unreadable.
+// is tall. 514px leaves the English image 472px wide and 56px tall, so the plate is 82px high, the same height as the
+// EU logo on finqbit.pl; the Polish strip is lower still.
+// The footer's row has as much room above as below, where the legal line's hairline is (1.5rem).
+body .wrapper-footer {
+  padding-top: 1.5rem;
+}
+
+// One row as in the MFEs' footer: the lockup on the left, the plate in the middle; below 992px they stack.
+.qh-footer-row {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  column-gap: 2rem;
+  align-items: center;
+
+  .qh-footer-brand {
+    justify-self: start;
+  }
+
+  .qh-funding {
+    margin: 0;
+  }
+
+  .qh-funding-plate {
+    width: 514px;
+    max-width: 100%;
+  }
+
+  @media (max-width: 991.98px) {
+    grid-template-columns: 1fr;
+    row-gap: 1.5rem;
+  }
+}
+
+.qh-footer-lockup {
+  display: block;
+  height: 26px;
+  width: auto;
+}
+
+.qh-footer-lockup--dark,
+.indigo-dark-theme .qh-footer-lockup {
+  display: none;
+}
+
+.indigo-dark-theme .qh-footer-lockup--dark {
+  display: block;
+}
+
 .qh-funding {
   display: flex;
   justify-content: center;
@@ -503,7 +558,7 @@ body.indigo-dark-theme {
     border: 1px solid map-get($qh-light, border);
     border-radius: 8px;
     padding: 0.75rem 1.25rem;
-    max-width: 960px;
+    max-width: 514px;
     width: 100%;
   }
 
