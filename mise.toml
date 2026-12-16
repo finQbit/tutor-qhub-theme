@@ -1,0 +1,7 @@
+[tools]
+make = "4.4.1"
+uv = "0.13.9"
+python = "3.14.11"
+
+[env]
+_.python.venv = { path = ".venv", create = true }
