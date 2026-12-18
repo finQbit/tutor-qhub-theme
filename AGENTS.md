@@ -3,11 +3,9 @@
 For Quantum Hub work, use the installed `qhub-workflow` plugin.
 Follow the stricter rule if local and shared instructions differ.
 If the plugin is unavailable, state that limitation and continue as far as the available instructions allow.
-Before implementation, check relevant requirements, accepted ADRs and repository boundaries in `quantum-hub-design`.
-See the [accepted ADRs](https://github.com/finQbit/quantum-hub-design/blob/main/decisions/README.md)
-for platform decisions.
+Before implementation, check relevant requirements, [accepted ADRs](https://github.com/finQbit/quantum-hub-design/blob/main/decisions/README.md) and repository boundaries on `main` in `quantum-hub-design`.
 
-- Use `agent/QH-<number>-<topic>` branches. Only a human merges to `release`.
+- Never commit or push directly to `release`. Only a human merges to `release`.
 - Keep changes small so we can merge updates from `overhangio/tutor-indigo`.
   Keep fork instructions here. Leave `README.rst` to upstream.
 - This fork is public. Keep internal addresses, secrets and private details out of files and pull requests.
