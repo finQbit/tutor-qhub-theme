@@ -48,6 +48,36 @@ config: t.Dict[str, t.Dict[str, t.Any]] = {
             {"title": "Help", "url": "/help"},
             {"title": "Contact Us", "url": "/contact"},
         ],
+        "FOOTER_AI_DISCLOSURE": {
+            "pl": {
+                "heading": "Wykorzystanie AI",
+                "body": (
+                    "Materiały kursowe, w tym teksty i scenariusze filmów, "
+                    "przygotowano z pomocą narzędzi sztucznej inteligencji. "
+                    "Narracja w filmach jest generowana syntetycznie. "
+                    "Przed publikacją eksperci finQbit sprawdzają poprawność "
+                    "merytoryczną wszystkich treści."
+                ),
+                "assistant": (
+                    "Na platformie działa również asystent AI, którego odpowiedzi "
+                    "są generowane automatycznie."
+                ),
+            },
+            "en": {
+                "heading": "Use of AI",
+                "body": (
+                    "Course materials, including texts and video scripts, were "
+                    "prepared with the help of artificial intelligence tools. "
+                    "Video narration is synthetically generated. "
+                    "All content is reviewed for accuracy by finQbit experts before "
+                    "publication."
+                ),
+                "assistant": (
+                    "The platform also includes an AI assistant whose responses are "
+                    "generated automatically."
+                ),
+            },
+        },
         # Base URL of the compiled brand-openedx CSS (core, light and dark
         # .min.css files) loaded by the MFEs
         "BRAND_CSS_BASE_URL": (
@@ -421,6 +451,9 @@ FRONTEND_SITE_CONFIG["commonAppConfig"][
 FRONTEND_SITE_CONFIG["commonAppConfig"][
     "INDIGO_FOOTER_NAV_LINKS"
 ] = {{ INDIGO_FOOTER_NAV_LINKS }}
+FRONTEND_SITE_CONFIG["commonAppConfig"][
+    "INDIGO_FOOTER_AI_DISCLOSURE"
+] = {{ INDIGO_FOOTER_AI_DISCLOSURE | tojson }}
 FRONTEND_SITE_CONFIG["commonAppConfig"][
     "INDIGO_ENABLE_DYNAMIC_THEME"
 ] = {{ INDIGO_ENABLE_DYNAMIC_THEME }}

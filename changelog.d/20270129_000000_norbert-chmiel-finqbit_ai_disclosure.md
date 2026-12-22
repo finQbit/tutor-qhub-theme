@@ -1,0 +1,1 @@
+- [Feature] Show how finQbit uses AI for course materials and the platform assistant in the learner footer, in Polish and English. (by @norbert-chmiel-finqbit)

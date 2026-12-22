@@ -4,6 +4,9 @@ const IndigoFooter = () => {
   const config = getConfig();
 
   const indigoFooterNavLinks = config.INDIGO_FOOTER_NAV_LINKS || [];
+  const disclosureLanguage =
+    intl.locale.toLowerCase().split("-")[0] === "pl" ? "pl" : "en";
+  const disclosure = config.INDIGO_FOOTER_AI_DISCLOSURE?.[disclosureLanguage];
 
   const messages = {
     "footer.poweredby.text": {
@@ -31,6 +34,19 @@ const IndigoFooter = () => {
   return (
     <div className="wrapper wrapper-footer">
       <footer id="footer" className="tutor-container">
+        {disclosure && (
+          <section
+            aria-labelledby="footer-ai-disclosure-heading"
+            lang={disclosureLanguage}
+            className="mb-3 text-body text-break"
+          >
+            <h2 id="footer-ai-disclosure-heading" className="h5 mb-1 text-reset">
+              {disclosure.heading}
+            </h2>
+            <p className="mb-0 text-reset">{disclosure.body}</p>
+            <p className="mt-2 mb-0 text-reset">{disclosure.assistant}</p>
+          </section>
+        )}
         <div className="footer-top">
           <div className="powered-area">
             <ul className="logo-list">

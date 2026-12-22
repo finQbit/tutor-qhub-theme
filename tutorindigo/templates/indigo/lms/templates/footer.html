@@ -3,13 +3,24 @@
 <%!
   from datetime import datetime
   from django.urls import reverse
-  from django.utils.translation import gettext as _
+  from django.utils.translation import get_language, gettext as _
   from lms.djangoapps.branding.api import get_footer
   from openedx.core.djangoapps.lang_pref.api import footer_language_selector_is_enabled
 %>
 <% footer = get_footer(is_secure=is_secure) %>
 <% icp_license_info = getattr(settings, 'ICP_LICENSE_INFO', {})%>
 <%namespace name='static' file='static_content.html'/>
+<%def name="ai_disclosure()">
+  <%
+    language = "pl" if (get_language() or "").lower().split("-", 1)[0] == "pl" else "en"
+    disclosure = ({{ INDIGO_FOOTER_AI_DISCLOSURE | tojson }})[language]
+  %>
+  <section class="ai-disclosure" aria-labelledby="footer-ai-disclosure-heading" lang="${language}">
+    <h2 id="footer-ai-disclosure-heading">${disclosure["heading"]}</h2>
+    <p>${disclosure["body"]}</p>
+    <p>${disclosure["assistant"]}</p>
+  </section>
+</%def>
 <!-- NEW IN INDIGO update footer -->
 % if uses_bootstrap:
 <div class="wrapper wrapper-footer">
@@ -21,6 +32,7 @@
       dir=${bidi}
     % endif
   >
+  ${ai_disclosure()}
   <div class="footer-top">
     <div class="powered-area">
       ## Please leave this link and use one of the logos provided
@@ -85,6 +97,7 @@
         dir=${bidi}
       % endif
     >
+    ${ai_disclosure()}
     <div class="footer-top">
       <div class="powered-area">
         ## Please leave this link and use one of the logos provided

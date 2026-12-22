@@ -15,6 +15,23 @@ footer.tutor-container {
     @include media-breakpoint-up(lg) {
         text-align: left;
     }
+    .ai-disclosure {
+        margin-bottom: 1rem;
+        color: $light-dark;
+        overflow-wrap: break-word;
+        h2 {
+            margin: 0 0 .25rem;
+            color: inherit;
+            font-size: 1rem;
+        }
+        p {
+            margin: 0;
+            color: inherit;
+        }
+        p + p {
+            margin-top: .5rem;
+        }
+    }
     .footer-top {
         margin: 0 0 15px;
         &:after {
@@ -108,6 +125,9 @@ body.indigo-dark-theme {
         background: $body-bg-d;
     }
     footer.tutor-container {
+        .ai-disclosure {
+            color: $text-color-primary;
+        }
         .logo-list {
             li {
                 color: $text-color-primary;
