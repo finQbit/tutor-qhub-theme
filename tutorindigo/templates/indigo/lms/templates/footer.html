@@ -1,6 +1,6 @@
 ## mako
 ## Quantum Hub's footer of the legacy LMS pages, as QuantumHubFooter.jsx of the MFEs: the lockup on the left and the EU
-## funding logos in the middle of one row, then the copyright (theme/README.md). It
+## funding logos in the middle of one row, then the AI disclosure and copyright (theme/README.md). It
 ## replaces Indigo's footer, which carries Indigo's links and logos; its stylesheets hide .copyright, hence .qh-legal.
 ## No language selector: Open edX takes the language from the browser and from the learner's account settings.
 ## No "Powered by Open edX": Open edX's trademark guidelines ask for it ("should"), they do not require it.
@@ -13,7 +13,10 @@
 <% icp_license_info = getattr(settings, 'ICP_LICENSE_INFO', {})%>
 ## The EU funding logos in Polish for Polish, in English for every other language (as QuantumHubFooter.jsx).
 <%
-  if (get_language() or "").startswith("pl"):
+  locale = (get_language() or "").lower()
+  language = "pl" if locale == "pl" or locale.startswith("pl-") else "en"
+  disclosure = settings.QHUB_AI_DISCLOSURE[language]
+  if language == "pl":
     funding_src, funding_width, funding_height = "https://cdn.qhub-dev.finqbit.com/brand/eu-funds/fepw-rp-eu-parp-color.v1.png", 28935, 2167
     funding_alt = "Fundusze Europejskie dla Polski Wschodniej, Rzeczpospolita Polska, Dofinansowane przez Unię Europejską, PARP Grupa PFR"
   else:
@@ -41,6 +44,11 @@
         </div>
       </div>
     </div>
+    <section class="qh-footer-disclosure" lang="${language}" aria-labelledby="qh-ai-disclosure">
+      <h2 id="qh-ai-disclosure">${disclosure["heading"]}</h2>
+      <p>${disclosure["body"]}</p>
+      <p>${disclosure["assistant"]}</p>
+    </section>
     <div class="colophon">
       ## The legal line of QuantumHubFooter.jsx: the year, finQbit and the source code. Open edX's own line, in its place,
       ## acknowledges edX's trademarks; the footer shows none of them.
@@ -51,7 +59,7 @@
             ${u" {icp}".format(icp=icp_license_info.get('icp_license'))}
           </a>
         % endif
-        · <a href="${settings.QHUB_THEME_SOURCE_URL}">${"Kod źródłowy" if (get_language() or "").startswith("pl") else "Source code"}</a>
+        · <a href="${settings.QHUB_THEME_SOURCE_URL}">${"Kod źródłowy" if language == "pl" else "Source code"}</a>
       </p>
     </div>
   </footer>
