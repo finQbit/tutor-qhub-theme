@@ -111,6 +111,10 @@ $qh-problem: '.xmodule_display.xmodule_ProblemBlock div.problem';
     }
   }
 
+  .wrapper-footer {
+    background: map-get($c, surface);
+  }
+
   .wrapper-footer .qh-footer-disclosure {
     max-width: 70ch;
     margin: 1.5rem auto 0;
