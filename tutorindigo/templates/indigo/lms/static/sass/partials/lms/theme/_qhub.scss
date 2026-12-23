@@ -114,8 +114,8 @@ $qh-problem: '.xmodule_display.xmodule_ProblemBlock div.problem';
   .wrapper-footer .qh-footer-disclosure {
     max-width: 70ch;
     margin: 1.5rem auto 0;
-    background: map-get($c, surface);
     font-size: 0.875rem;
+    text-align: left;
 
     h2,
     p {
