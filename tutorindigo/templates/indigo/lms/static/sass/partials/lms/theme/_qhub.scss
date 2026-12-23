@@ -111,6 +111,39 @@ $qh-problem: '.xmodule_display.xmodule_ProblemBlock div.problem';
     }
   }
 
+  .wrapper-footer {
+    background: map-get($c, surface);
+  }
+
+  .wrapper-footer .qh-footer-disclosure {
+    max-width: 70ch;
+    margin: 1.5rem auto 0;
+    font-size: 0.875rem;
+    text-align: left;
+
+    h2,
+    p {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    h2 {
+      margin-bottom: 0.25rem;
+      color: map-get($c, text);
+      font-weight: 600;
+    }
+
+    p {
+      color: map-get($c, text-2);
+    }
+
+    p + p {
+      margin-top: 0.5rem;
+    }
+  }
+
   // The legacy footer's legal lines: Caption in Muted Slate with a hairline above.
   .wrapper-footer .qh-legal {
     margin: 0;

@@ -3,6 +3,8 @@
 import ast
 import hashlib
 import importlib.metadata
+import json
+import re
 import sys
 from pathlib import Path
 
@@ -44,6 +46,15 @@ assert (
 )
 assert ast.literal_eval(assignments["QHUB_THEME_SOURCE_URL"]) == source
 assert source in mfe
+assert "QHUB_AI_DISCLOSURE" in assignments, "LMS is missing the AI disclosure"
+disclosure = ast.literal_eval(assignments["QHUB_AI_DISCLOSURE"])
+assert set(disclosure) == {"pl", "en"}
+for statement in disclosure.values():
+    assert set(statement) == {"heading", "body", "assistant"}
+    assert all(isinstance(text, str) and text.strip() for text in statement.values())
+runtime_disclosure = re.search(r"^const QHUB_AI_DISCLOSURE = (.+);$", mfe, re.M)
+assert runtime_disclosure is not None, "MFE is missing the AI disclosure"
+assert json.loads(runtime_disclosure[1]) == disclosure
 assert mfe.count("const QuantumHubLogo") == 1
 assert mfe.count("const QuantumHubFooter") == 1
 assert "RenderWidget = QuantumHubLogo" in mfe

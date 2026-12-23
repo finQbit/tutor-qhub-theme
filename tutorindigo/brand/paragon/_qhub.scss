@@ -107,7 +107,8 @@ time,
 }
 
 // The footer: card surface with a hairline above; one row of the lockup on the left, the EU funding logos on their
-// white plate in the middle and the links on the right, then the legal line. __main only groups the lockup and the links, so it gives them to the footer's grid.
+// white plate in the middle and the links on the right, then the AI disclosure and legal line.
+// __main only groups the lockup and the links, so it gives them to the footer's grid.
 .qh-footer {
   background: var(--pgn-color-white);
   border-top: 1px solid var(--pgn-color-border);
@@ -164,9 +165,40 @@ time,
     }
   }
 
-  &__legal {
+  &__disclosure {
     grid-column: 1 / -1;
     grid-row: 2;
+    width: 100%;
+    max-width: 70ch;
+    margin: 1.5rem auto 0;
+    font-size: 0.875rem;
+
+    h2,
+    p {
+      margin: 0;
+      font-size: 0.875rem;
+      font-weight: 400;
+      line-height: 1.55;
+    }
+
+    h2 {
+      margin-bottom: 0.25rem;
+      color: var(--pgn-color-gray-900);
+      font-weight: 600;
+    }
+
+    p {
+      color: var(--pgn-color-gray-700);
+    }
+
+    p + p {
+      margin-top: 0.5rem;
+    }
+  }
+
+  &__legal {
+    grid-column: 1 / -1;
+    grid-row: 3;
     margin: 1.5rem 0 0;
     padding-top: 1rem;
     border-top: 1px solid var(--pgn-color-border);
@@ -177,12 +209,13 @@ time,
 
   // Below 992px the three do not fit in a row: they stack, the plate centred.
   @media (max-width: 991.98px) {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     row-gap: 1.5rem;
 
     &__brand,
     &__links,
     .qh-funding,
+    &__disclosure,
     &__legal {
       grid-column: 1;
       grid-row: auto;
@@ -192,6 +225,7 @@ time,
       justify-self: start;
     }
 
+    &__disclosure,
     &__legal {
       margin-top: 0;
     }
