@@ -172,7 +172,7 @@ time,
     max-width: 70ch;
     margin: 1.5rem auto 0;
     font-size: 0.75rem;
-    text-align: center;
+    text-align: left;
 
     h2,
     p {
@@ -190,7 +190,6 @@ time,
 
     p {
       color: var(--pgn-color-gray-700);
-      text-wrap: balance;
     }
 
     p + p {

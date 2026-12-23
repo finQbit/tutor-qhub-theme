@@ -119,7 +119,7 @@ $qh-problem: '.xmodule_display.xmodule_ProblemBlock div.problem';
     max-width: 70ch;
     margin: 1.5rem auto 0;
     font-size: 0.75rem;
-    text-align: center;
+    text-align: left;
 
     h2,
     p {
@@ -137,7 +137,6 @@ $qh-problem: '.xmodule_display.xmodule_ProblemBlock div.problem';
 
     p {
       color: map-get($c, text-2);
-      text-wrap: balance;
     }
 
     p + p {
